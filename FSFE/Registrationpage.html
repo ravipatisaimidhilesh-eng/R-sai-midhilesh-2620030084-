@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOOMSDAY // PROTOCOL_</title>
+    <!-- Import a futuristic terminal font -->
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CORE STYLES --- */
+        :root {
+            --neon-red: #ff2a2a;
+            --dark-red: #8b0000;
+            --bg-color: #050505;
+            --panel-bg: rgba(15, 0, 0, 0.75);
+            --glow: 0 0 10px var(--neon-red), 0 0 20px var(--dark-red);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at center, #1a0000 0%, #000000 100%),
+                linear-gradient(rgba(255, 42, 42, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 42, 42, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 30px 30px, 30px 30px;
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--neon-red);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* CRT Scanline Overlay */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        /* --- CONTAINERS --- */
+        .container {
+            width: 350px;
+            margin: 40px auto;
+            position: relative;
+            z-index: 3;
+            /* Glassmorphism & Neon Borders */
+            background: var(--panel-bg);
+            border: 1px solid var(--neon-red);
+            box-shadow: 0 0 15px rgba(255, 42, 42, 0.2), inset 0 0 20px rgba(255, 0, 0, 0.1);
+            padding: 30px;
+            border-radius: 4px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Hide register box initially */
+        #register-section {
+            display: none;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h2 {
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 0;
+            text-shadow: var(--glow);
+            border-bottom: 1px solid var(--dark-red);
+            padding-bottom: 10px;
+        }
+
+        p {
+            text-align: center;
+            font-size: 0.9em;
+            margin-top: 25px;
+        }
+
+        /* --- FORM ELEMENTS --- */
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--dark-red);
+            color: var(--neon-red);
+            font-family: 'Share Tech Mono', monospace;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input::placeholder {
+            color: rgba(255, 42, 42, 0.4);
+        }
+
+        input:focus, select:focus {
+            border-color: var(--neon-red);
+            box-shadow: 0 0 8px var(--neon-red);
+            background: rgba(255, 42, 42, 0.05);
+        }
+
+        select option {
+            background-color: var(--bg-color);
+            color: var(--neon-red);
+        }
+
+        /* --- BUTTONS --- */
+        button {
+            width: 100%;
+            background: transparent;
+            color: var(--neon-red);
+            padding: 15px;
+            margin-top: 15px;
+            border: 1px solid var(--neon-red);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            box-shadow: 0 0 5px var(--neon-red) inset;
+        }
+
+        button:hover {
+            background: var(--neon-red);
+            color: #000;
+            box-shadow: var(--glow);
+            text-shadow: none;
+        }
+
+        /* --- LINKS --- */
+        a {
+            color: var(--neon-red);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--neon-red);
+            transition: 0.2s;
+        }
+
+        a:hover {
+            text-shadow: var(--glow);
+            border-bottom: 1px solid var(--neon-red);
+        }
+
+        /* Warning Header */
+        .system-warning {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 1.2em;
+            letter-spacing: 4px;
+            animation: pulse 2s infinite;
+            z-index: 3;
+            position: relative;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; text-shadow: none; }
+            50% { opacity: 1; text-shadow: var(--glow); }
+            100% { opacity: 0.5; text-shadow: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="system-warning">
+        [ SYSTEM OVERRIDE // SHELTER ACCESS REQUIRED ]
+    </div>
+
+    <!-- STUDENT LOGIN PAGE -->
+    <div class="container" id="login-section">
+        <h2>Auth_Portal</h2>
+        <form onsubmit="return fakeLogin()">
+            <input type="text" placeholder="SURVIVOR_ID (Username)" required>
+            <input type="password" placeholder="PASS_CODE" required>
+            <button type="submit">Initialize Login</button>
+        </form>
+        <p>Unregistered Entity? <a href="#" onclick="toggleView('register')">Enlist Here</a></p>
+    </div>
+
+    <!-- STUDENT REGISTRATION PAGE -->
+    <div class="container" id="register-section">
+        <h2>New_Entity_Reg</h2>
+        <form onsubmit="return checkPassword()">
+            
+            <input type="text" placeholder="Full Designation (Name)" required>
+            
+            <input type="tel" placeholder="Comms Link (Phone)" pattern="[0-9]{10}" title="Enter a 10-digit communication number" required>
+            
+            <input type="number" placeholder="Biological Age" min="1" max="120" required>
+            
+            <select required>
+                <option value="">Select Variant (Gender)</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+            
+            <input type="email" placeholder="Network Address (Email)" required>
+            
+            <input type="password" id="password" placeholder="Create Pass_Code" required>
+            
+            <input type="password" id="confirmPassword" placeholder="Verify Pass_Code" required>
+            
+            <button type="submit">Establish Link</button>
+        </form>
+        <p>Already in Database? <a href="#" onclick="toggleView('login')">Return to Auth</a></p>
+    </div>
+
+    <script>
+        // Toggle between Login and Register smoothly
+        function toggleView(view) {
+            const loginBox = document.getElementById('login-section');
+            const registerBox = document.getElementById('register-section');
+            
+            if (view === 'register') {
+                loginBox.style.display = 'none';
+                registerBox.style.display = 'block';
+            } else {
+                loginBox.style.display = 'block';
+                registerBox.style.display = 'none';
+            }
+        }
+
+        // Password matching validation
+        function checkPassword() {
+            var password = document.getElementById("password").value;
+            var confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (password !== confirmPassword) {
+                alert("CRITICAL ERROR: PASS_CODES DO NOT MATCH. ACCESS DENIED.");
+                return false;
+            }
+
+            alert("REGISTRATION SUCCESSFUL. WELCOME TO THE BUNKER.");
+            toggleView('login'); // Send them back to login after registering
+            return false; // Prevent form from actually submitting to a server
+        }
+
+        // Fake login validation for the demo
+        function fakeLogin() {
+            alert("AUTH ACCEPTED. SURVIVAL PROTOCOLS ENGAGED.");
+            return false;
+        }
+    </script>
+
+</body>
+</html>
